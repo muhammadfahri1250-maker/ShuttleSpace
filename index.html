@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShuttleSpace | Sewa Lapangan Badminton Bogor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="logo">ShuttleSpace</a>
+    <nav>
+      <a href="#lapangan">Lapangan</a>
+      <a href="#peta">Peta</a>
+      <a href="#artikel">Artikel</a>
+      <a href="#booking" class="tombol">Booking sekarang</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Sewa lapangan badminton di Bogor</h1>
+    <p>Pilih tanggal dan jam, lihat sisa lapangan di tiap GOR, booking lewat WhatsApp.</p>
+    <div class="cek">
+      <label>Tanggal <input type="date" id="cekTanggal"></label>
+      <label>Jam <select id="cekJam"></select></label>
+      <div class="cari-box">
+        <label>Cari GOR <input type="search" id="cari" placeholder="nama atau kecamatan" autocomplete="off"></label>
+        <div id="saran" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <ul class="angka">
+    <li><b id="jmlGor"></b> GOR di Bogor</li>
+    <li><b id="jmlLapangan"></b> lapangan</li>
+    <li><b>WhatsApp</b> konfirmasi booking</li>
+  </ul>
+
+  <main>
+    <section id="lapangan">
+      <h2>Lapangan</h2>
+      <p class="catatan">Kotak hijau berarti kosong, kotak gelap berarti terisi. Ketersediaan masih simulasi, admin akan memastikan lewat WhatsApp.</p>
+      <div class="daftar" id="daftar"></div>
+    </section>
+
+    <section id="peta">
+      <h2>Peta lokasi</h2>
+      <p class="catatan">Pilih GOR di daftar untuk melihat lokasinya di Google Maps.</p>
+      <div class="peta">
+        <div id="map"></div>
+        <ol id="alamat"></ol>
+      </div>
+    </section>
+
+    <section id="booking">
+      <h2>Booking</h2>
+      <form id="form">
+        <label>Atas nama <input id="nama" required placeholder="Nama pemesan"></label>
+        <label>GOR <select id="gor"></select></label>
+        <label>Tanggal <input type="date" id="tanggal" required></label>
+        <label>Jam mulai <select id="jam"></select></label>
+        <label>Lama main
+          <select id="durasi">
+            <option value="1">1 jam</option>
+            <option value="2">2 jam</option>
+            <option value="3">3 jam</option>
+            <option value="4">4 jam</option>
+          </select>
+        </label>
+        <label>Metode pembayaran
+          <select id="bayar" required>
+            <option value="">Pilih metode</option>
+            <option>Transfer Bank</option>
+            <option>QRIS</option>
+            <option>E-Wallet (GoPay/OVO/DANA)</option>
+            <option>Tunai di tempat</option>
+          </select>
+        </label>
+        <div class="ringkasan">
+          <p id="status"></p>
+          <p class="total" id="total"></p>
+          <pre id="pratinjau"></pre>
+          <button type="submit" id="kirim">Kirim booking ke WhatsApp</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="artikel">
+      <h2>Kenapa badminton itu bagus?</h2>
+      <article>
+        <p>Badminton gampang dimulai. Cukup raket, kok, dan satu teman, kamu sudah bisa main. Tapi di balik permainan yang santai, tubuhmu bekerja cukup keras.</p>
+        <h3>Jantung dan stamina</h3>
+        <p>Reli pendek yang berulang membuat detak jantung naik turun, mirip latihan interval. Kalau rutin, napas jadi tidak cepat habis.</p>
+        <h3>Otot, kelincahan, dan refleks</h3>
+        <p>Melompat, melangkah jauh, dan memukul melatih kaki, perut, bahu, serta lengan. Mata dan tangan juga dipaksa bereaksi cepat.</p>
+        <h3>Pikiran lebih segar</h3>
+        <p>Fokus ke kok membantu melupakan penat sejenak. Main ganda juga jadi cara asyik untuk menambah teman.</p>
+        <p>Sebelum main, lakukan pemanasan 5 sampai 10 menit, pakai sepatu yang tidak licin, dan minum yang cukup. Kalau punya riwayat penyakit jantung atau cedera, konsultasi dulu ke dokter.</p>
+      </article>
+      <figure>
+        <h3>Tambahan harapan hidup dibanding orang yang kurang bergerak</h3>
+        <div class="bar"><span>Tenis</span><i style="width:55%"></i><b>9,7 tahun</b></div>
+        <div class="bar sorot"><span>Badminton</span><i style="width:35%"></i><b>6,2 tahun</b></div>
+        <div class="bar"><span>Sepak bola</span><i style="width:27%"></i><b>4,7 tahun</b></div>
+        <div class="bar"><span>Bersepeda</span><i style="width:21%"></i><b>3,7 tahun</b></div>
+        <div class="bar"><span>Renang</span><i style="width:19%"></i><b>3,4 tahun</b></div>
+        <div class="bar"><span>Jogging</span><i style="width:18%"></i><b>3,2 tahun</b></div>
+        <div class="bar"><span>Senam ringan</span><i style="width:18%"></i><b>3,1 tahun</b></div>
+        <div class="bar"><span>Gym</span><i style="width:9%"></i><b>1,5 tahun</b></div>
+        <figcaption>Sumber: Schnohr dkk. (2018), 8.577 peserta di Denmark [1].</figcaption>
+      </figure>
+      <figure>
+        <h3>Risiko kematian lebih rendah pada pemain olahraga raket</h3>
+        <div class="bar sorot"><span>Semua penyebab</span><i style="width:26%"></i><b>47%</b></div>
+        <div class="bar sorot"><span>Jantung &amp; pembuluh darah</span><i style="width:31%"></i><b>56%</b></div>
+        <figcaption>Sumber: Oja dkk. (2017), 80.306 orang dewasa Inggris dan Skotlandia [2]. Data gabungan badminton, tenis, dan squash.</figcaption>
+      </figure>
+      <p><b>Cara membacanya:</b> kedua penelitian bersifat observasional. Artinya ada hubungan, tetapi belum membuktikan badminton penyebab langsungnya.</p>
+      <h3>Sumber</h3>
+      <ol class="sumber">
+        <li>Schnohr P, dkk. Various leisure-time physical activities associated with widely divergent life expectancies: the Copenhagen City Heart Study. <i>Mayo Clinic Proceedings</i>. 2018;93(12):1775-1785. <a href="https://pubmed.ncbi.nlm.nih.gov/30193744/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>Oja P, dkk. Associations of specific types of sports and exercise with all-cause and cardiovascular-disease mortality. <i>British Journal of Sports Medicine</i>. 2017;51(10):812-817. <a href="https://doi.org/10.1136/bjsports-2016-096822" target="_blank" rel="noopener">DOI</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <dialog id="detail"></dialog>
+
+  <footer>
+    <h2>Kelompok 7</h2>
+    <ul>
+      <li>Arya Bayu Wardhana (1601625138)</li>
+      <li>Muhammad Laksmana Arya Pamungkas (1601623071)</li>
+      <li>Aria Wira Putra (1602625116)</li>
+      <li>Muhammad Faiq Parikesit (1601625139)</li>
+    </ul>
+    <p>Admin booking: Bayu, 081528782930</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

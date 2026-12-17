@@ -1,0 +1,92 @@
+/* Gaya marketplace olahraga: putih bersih dengan warna utama marun */
+:root { --utama: #8b1538; --teks: #1d2230; --redup: #5f6778; --garis: #e3e5ea; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Plus Jakarta Sans", sans-serif; color: var(--teks); background: #fff; line-height: 1.6; }
+h1, h2, h3 { line-height: 1.25; font-weight: 800; }
+h2 { font-size: 1.6rem; margin-bottom: .5rem; }
+svg { display: block; width: 100%; height: auto; }
+a { color: var(--utama); }
+
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 6%; background: #fff; border-bottom: 1px solid var(--garis); }
+.logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+.topbar nav { display: flex; gap: 1.4rem; align-items: center; font-weight: 600; font-size: .95rem; }
+.topbar nav a { color: var(--teks); text-decoration: none; }
+.topbar nav .tombol { background: var(--utama); color: #fff; padding: .5rem 1rem; border-radius: 8px; }
+
+.hero { padding: 4rem 6% 6rem; text-align: center; color: #fff; background: radial-gradient(circle at 80% 0, #c0395c, var(--utama) 55%, #4d0a1f); }
+.hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: .5rem; }
+.cek { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; max-width: 900px; margin: 2rem auto 0; padding: 1.2rem; background: #fff; color: var(--teks); text-align: left; border-radius: 14px; box-shadow: 0 12px 30px #0004; }
+
+label { display: flex; flex-direction: column; gap: .3rem; font-size: .85rem; font-weight: 600; }
+input, select { width: 100%; padding: .7rem; font: inherit; background: #fff; color: var(--teks); border: 1px solid #cfd3db; border-radius: 8px; }
+
+.angka { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 4rem; list-style: none; padding: 2rem 6%; text-align: center; color: var(--redup); border-bottom: 1px solid var(--garis); }
+.angka b { display: block; font-size: 1.8rem; color: var(--utama); }
+
+main > section { padding: 3rem 6% 0; scroll-margin-top: 4.5rem; }
+.catatan, .redup { color: var(--redup); font-size: .9rem; }
+
+.daftar { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.kartu { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--garis); border-radius: 12px; }
+.kartu:hover { box-shadow: 0 10px 24px #1d223022; }
+.isi-kartu { flex: 1; display: flex; flex-direction: column; gap: .4rem; padding: 1rem; }
+.kosong { align-self: flex-start; padding: .2rem .7rem; border-radius: 20px; font-size: .85rem; font-weight: 600; background: #e3f5ea; color: #11683f; }
+.kosong.habis { background: #fdeaea; color: #a3231c; }
+.harga { margin-top: auto; }
+.harga b { font-size: 1.2rem; }
+.aksi { display: flex; gap: .6rem; }
+.aksi button { flex: 1; }
+
+button { font: inherit; font-weight: 600; cursor: pointer; padding: .65rem 1rem; color: #fff; background: var(--utama); border: 1px solid var(--utama); border-radius: 8px; }
+button:disabled { background: #c6c9d1; border-color: #c6c9d1; cursor: not-allowed; }
+button.garis { background: #fff; color: var(--utama); }
+:focus-visible { outline: 3px solid #f5b400; outline-offset: 2px; }
+
+.peta { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; margin-top: 1rem; align-items: start; }
+#map iframe { width: 100%; height: 500px; border: 0; border-radius: 12px; }
+#alamat { padding-left: 1.6rem; max-height: 500px; overflow: auto; }
+#alamat li button.aktif { background: #fbe9ee; }
+#alamat button { width: 100%; text-align: left; font-weight: 400; font-size: .85rem; background: none; color: var(--teks); border: 0; border-bottom: 1px solid var(--garis); border-radius: 0; }
+
+dialog { margin: auto; width: min(480px, 92vw); max-height: 85vh; padding: 1.2rem; border: 0; border-radius: 14px; color: var(--teks); }
+dialog::backdrop { background: #000a; }
+dialog form { text-align: right; margin-bottom: .6rem; }
+dialog svg { border-radius: 8px; margin-bottom: .8rem; }
+dialog h4 { margin-top: 1rem; }
+blockquote { margin-top: .6rem; padding: .8rem; background: #f6f7f9; border-radius: 8px; }
+blockquote small { display: block; color: var(--redup); }
+
+#form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 720px; margin-top: 1rem; }
+.ringkasan { grid-column: 1 / -1; padding: 1.2rem; border: 1px solid var(--garis); border-radius: 12px; }
+.total { font-size: 1.5rem; font-weight: 800; margin-bottom: .8rem; }
+pre { white-space: pre-wrap; font: inherit; background: #e7f6df; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+
+article { max-width: 65ch; }
+article h3 { margin-top: 1.2rem; }
+footer { margin-top: 3rem; padding: 2.5rem 6%; background: #1d2230; color: #fff; }
+footer ul { list-style: none; margin-bottom: 1rem; }
+
+@media (max-width: 700px) {
+  .topbar nav { width: 100%; justify-content: space-between; gap: .5rem; font-size: .85rem; }
+  .peta, #form { grid-template-columns: 1fr; }
+  main > section { scroll-margin-top: 7rem; }
+}
+
+/* Grafik batang sederhana */
+figure { max-width: 720px; margin: 1.5rem 0; padding: 1.2rem; border: 1px solid var(--garis); border-radius: 12px; }
+.bar { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; font-size: .85rem; }
+.bar span { width: 30%; }
+.bar i { height: 18px; background: #b9bfca; border-radius: 4px; }
+.bar.sorot i { background: var(--utama); }
+figcaption { margin-top: .8rem; font-size: .8rem; color: var(--redup); }
+.sumber { padding-left: 1.2rem; max-width: 720px; font-size: .85rem; }
+@media (max-width: 700px) { #map iframe { height: 340px; } }
+
+/* Pop-up hasil pencarian */
+.cari-box { position: relative; }
+#saran { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; max-height: 260px; overflow: auto; margin-top: 4px; padding: .3rem; background: #fff; border: 1px solid var(--garis); border-radius: 10px; box-shadow: 0 12px 30px #0003; }
+#saran button { display: block; width: 100%; text-align: left; background: #fff; color: var(--teks); border: 0; font-weight: 400; }
+#saran button:hover, #saran button:focus-visible { background: #fbe9ee; }
+#saran small { display: block; color: var(--redup); }
